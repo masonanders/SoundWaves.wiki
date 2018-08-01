@@ -1,5 +1,3 @@
-# SoundCloud Schema Plan
-
 ## Users
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
