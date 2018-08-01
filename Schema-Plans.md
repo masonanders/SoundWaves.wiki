@@ -1,3 +1,5 @@
+# SoundCloud Schema Plan
+
 ## Users
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -25,12 +27,15 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
-## Reposts
+## Messages
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
 | id             | integer   | not null, indexed, assigned by rails      |
-| user_id        | integer   | not null
-| track_id       | integer   | not null
+| author_id      | integer   | not null, indexed                         |
+| recipient_id   | integer   | not null, indexed                         |
+| content        | text      | not null                                  |
+| read           | boolean   | not null, default false                   |
+| parent_message | integer   | optional                                  |
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
@@ -47,6 +52,15 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
+## Track Genre Tags
+| column name    | data type | details                                   |
+| -------------- | :-------: | :---------------------------------------- |
+| id             | integer   | not null, assigned by rails               |
+| title          | string    | not null, indexed, maximum char set       |
+| track_id       | integer   | not null, indexed                         |
+| created_at     | datetime  | not null                                  |
+| updated_at     | datetime  | not null                                  |
+
 ## Track Likes
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -56,12 +70,12 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
-## Track Genre Tags
+## Track Reposts
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
-| id             | integer   | not null, assigned by rails               |
-| title          | string    | not null, indexed, maximum char set       |
-| track_id       | integer   | not null, indexed                         |
+| id             | integer   | not null, indexed, assigned by rails      |
+| user_id        | integer   | not null                                  |
+| track_id       | integer   | not null                                  |
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
@@ -105,6 +119,15 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
+## Playlist Reposts
+| column name    | data type | details                                   |
+| -------------- | :-------: | :---------------------------------------- |
+| id             | integer   | not null, indexed, assigned by rails      |
+| user_id        | integer   | not null                                  |
+| playlist_id    | integer   | not null                                  |
+| created_at     | datetime  | not null                                  |
+| updated_at     | datetime  | not null                                  |
+
 ## Albums
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -133,7 +156,7 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
-## Playlist Likes
+## Album Likes
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
 | id             | integer   | not null, assigned by rails               |
@@ -142,14 +165,11 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
-## Messages
+## Album Reposts
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
 | id             | integer   | not null, indexed, assigned by rails      |
-| author_id      | integer   | not null, indexed                         |
-| recipient_id   | integer   | not null, indexed                         |
-| content        | text      | not null                                  |
-| read           | boolean   | not null, default false                   |
-| parent_message | integer   | optional                                  |
+| user_id        | integer   | not null                                  |
+| album_id       | integer   | not null                                  |
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
