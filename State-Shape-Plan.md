@@ -5,11 +5,14 @@
   entities: {
     users: {},
     tracks: {},
+    genre_tags: {},
+    repots: {},
     albums: {},
     playlists: {},
     follows: {},
     likes: {},
     comments: {},
+    messages: {}
   },
   ui: {
     progressBar: {
