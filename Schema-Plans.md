@@ -3,18 +3,30 @@
 ## Users
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
-| id             | integer   | not null, primary key, assigned by rails  |
-| username       | string    | not null, indexed                         |
-| email          | string    | not null, indexed, unique, (optional many)|
+| id             | integer   | assigned by rails                         |
+| username       | string    | not null, indexed, unique                 |
 | password_digest| string    | not null, BCrypt assigned                 |
 | session_token  | string    | not null, indexed, unique                 |
+| created_at     | datetime  | not null                                  |
+| updated_at     | datetime  | not null                                  |
+
+## User Email
+| column name    | data type | details                                   |
+| -------------- | :-------: | :---------------------------------------- |
+| id             | integer   | assigned by rails                         |
+| email          | string    | not null, indexed, unique                 |
+
+
+## User Info
+| column name    | data type | details                                   |
+| -------------- | :-------: | :---------------------------------------- |
 | icon_url       | string    | allow nil                                 |
 | bio            | text      | allow nil                                 |
 | birth_year     | integer   | not null, at least 13 years old           |
 | birth_month    | integer   | not null, at least 13 years old           |
 | gender         | string    | includes in options                       |
 | connected apps | ???       | ???                                       |
-| history        | ???       | ???
+| history        | ???       | ???                                       |
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
