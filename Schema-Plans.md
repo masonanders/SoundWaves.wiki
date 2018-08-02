@@ -10,6 +10,20 @@
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
 
+##### Associations
+* has_many emails
+* has_one user_info
+* has_many follows
+* has_many followers
+* has_many authored_messages
+* has_many received_messages
+* has_many tracks
+* has_many albums
+* has_many playlists
+* has_many reposts
+* has_many likes
+* has_many comments
+
 ## User Emails
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -22,6 +36,9 @@
 
 ##### Details 
 * User has many emails
+
+##### Associations
+* belongs_to user
 
 ## User Info
 | column name    | data type | details                                   |
@@ -43,6 +60,9 @@
 * Ensure gender is null or included in options
 * Ask advisor about connected apps and history 
 
+##### Associations
+* belongs_to user
+
 ## Follows
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -51,6 +71,10 @@
 | artist_id      | integer   | not null, index & unique with follower_id |
 | created_at     | datetime  | not null                                  |
 | updated_at     | datetime  | not null                                  |
+
+##### Associations
+* belongs_to follower
+* belongs_to artist
 
 ## Messages
 | column name    | data type | details                                   |
@@ -67,6 +91,12 @@
 ##### Details
 * Read default false
 * Parent_message_id optional
+
+##### Associations
+* belongs_to author
+* belongs_to recipient
+* has_many responses
+* belongs_to parent_message
 
 ---
 
@@ -89,6 +119,17 @@
 * Private default `false`
 * Ensure `image_url` or default 
 
+##### Associations
+* belongs_to artist
+* has_one album, optional
+* has_many playlist_collections
+* has_many playlists through playlist_collections
+* has_many likes
+* has_many comments
+* has_many reposts
+* has_many genre_tags
+* has_many genres through genre_tags
+
 ## Comments
 | column name    | data type | details                                   |
 | -------------- | :-------: | :---------------------------------------- |
@@ -104,6 +145,12 @@
 ##### Details
 * Parent comment optional
 * Index parent comment?
+
+##### Associations
+* belongs_to author
+* belongs_to track
+* has_many replies
+* belongs_to parent_comment, optional
 
 ---
 
