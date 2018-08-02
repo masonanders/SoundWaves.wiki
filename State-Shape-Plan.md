@@ -1,1 +1,10 @@
-# State Shape Plan
+# State Shape
+
+```
+{
+  entities: {},
+  ui: {},
+  session: {},
+  errors: {}
+}
+```
