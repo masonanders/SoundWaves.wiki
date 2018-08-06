@@ -1,6 +1,6 @@
 # State Shape
 
-```
+```js
 {
   entities: {
     users: {
