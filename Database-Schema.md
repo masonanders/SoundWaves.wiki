@@ -11,11 +11,16 @@
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
 
+##### Details
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token: unique: true`
+
 ## `user_info`
 |  column name       | data type |  details                                  |
 | ------------------ | :-------: | :---------------------------------------- |
 | `id`               | integer   | assigned by rails                         |
-| `user_id`          | string    | not null                                  |
+| `user_id`          | string    | not null, indexed, unique                 |
 | `icon_url`         | string    | not null                                  |
 | `bio`              | text      |                                           |
 | `birth_year`       | integer   | not null                                  |
@@ -25,9 +30,10 @@
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
-* Ensure `icon_url` or assign default
-* Ensure user is 13 or older
-* Ensure `gender` is null or included in options
+* index on `user_id, unique: true`
+* ensure `icon_url` or assign default
+* ensure user is 13 or older
+* ensure `gender` is null or included in options
 
 ---
 
@@ -44,9 +50,11 @@
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
-* Character limit on `title`
-* Description optional
-* Ensure `image_url` or default
+* index on `title`
+* index on `artist_id`
+* character limit on `title`
+* `description` optional
+* ensure `image_url` or default
 
 ## `genre`
 | column name        | data type | details                                   |
@@ -56,14 +64,21 @@
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
 
+##### Details
+* index on `genre, unique: true`
+
 ## `genre_tags`
 | column name        | data type | details                                   |
 | ------------------ | :-------: | :---------------------------------------- |
 | `id`               | integer   | assigned by rails                         |
-| `tag_id`           | integer   | not null, indexed & unique with entity_id |
+| `tag_id`           | integer   | not null, indexed & unique with track_id  |
 | `track_id`         | integer   | not null, indexed & unique with tag_id    |
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
+
+##### Details
+* index on `[:tag_id, :track_id], unique: true`
+* index on `[:track_id, :tag_id], unique: true`
 
 ## `comments`
 | column name        | data type | details                                   |
@@ -78,6 +93,8 @@
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
+* index on `author_id`
+* index on `track_id`
 * `parent_comment_id` optional
 
 ---
@@ -93,8 +110,8 @@
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
-* Character limit on `title`
-* Ensure `image_url` or default
+* character limit on `title`
+* ensure `image_url` or default
 
 ## `playlist_tracks`
 | column name        | data type | details                                   |
@@ -105,6 +122,9 @@
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
 
+##### Details
+* index on `[:playlist_id, :track_id]`
+* index on `track_id`
 ---
 
 ## `likes`
@@ -117,4 +137,6 @@
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
-* Polymorphic between tracks and playlists
+* polymorphic between tracks and playlists
+* index on `[:user_id, :entity_id], unique: true`
+* index on `[:entity_id, :user_id], unique: true`
