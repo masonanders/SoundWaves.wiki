@@ -6,17 +6,11 @@
     users: {
       1: {
         username: "user_1",
-        iconUrl: 'some/url/path',
-        trackIds: [1, 2, 3, 4, 5],
-        likes: [1, 3]
-        commentIds: [1, 2]
+        iconUrl: 'some/url/path'
       },
       2: {
         username: "user_2",
-        iconUrl: 'some/other/path',
-        trackIds: [6, 7, 8],
-        likes: [2],
-        commentIds: [3, 4]
+        iconUrl: 'some/other/path'
       }
     },
     tracks: {
@@ -25,20 +19,14 @@
         artistId: 1,
         description: 'this is the first song',
         imageUrl: 'song/image/path/1',
-        audioUrl: 'audio/url/path/1',
-        commentIds: [1, 3],
-        like_ids: [3],
-        genreTags: [2]
+        audioUrl: 'audio/url/path/1'
       },
       2: {
         title: 'track_2',
         artistId: 1,
         description: 'this is the second song',
         imageUrl: 'song/image/path/2',
-        audioUrl: 'audio/url/path/2',
-        commentIds: [2, 4],
-        like_ids: [1, 2]
-        genreTags: [1, 2]
+        audioUrl: 'audio/url/path/2'
       }
     },
     genres: {
