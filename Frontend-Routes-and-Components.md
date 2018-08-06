@@ -1,0 +1,10 @@
+## Frontend Routes
+* /stream (home/news feed)
+* /{username} (user page)
+  * /{username}/tracks (user tracks)
+  * /{username}/sets (user playlists)
+  * /{username}/comments (user comments index)
+  * /{username}/likes (user likes index)
+* /{artist}/{title} (song show page)
+* /upload (upload song)
+* /tags/{genre} (song index of genre)
