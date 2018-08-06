@@ -10,6 +10,7 @@
 * /tags/{genre} (song index of genre)
 
 ## Backend Routes
+* /home (root)
 * /api/
   * /api/session (login/logout)
   * /api/tracks (tracks index)
