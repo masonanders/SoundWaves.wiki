@@ -31,19 +31,28 @@
     },
     genres: {
       1: {
-        genre: 'ambient',
-        trackIds: [2]
+        genre: 'ambient'
       },
       2: {
-        genre: 'hip-hop',
-        trackIds: [1, 2, 3, 4, 5]
+        genre: 'hip-hop'
       }
     },
     playlists: {
-      title: 'First playlist',
-      authorId: 2,
-      trackIds: [5, 2, 7],
-      imageUrl: 'playlist/image/url/1'
+      1: {
+        title: 'First playlist',
+        authorId: 2,
+        imageUrl: 'playlist/image/url/1'
+      }
+    },
+    playlist_tracks: {
+      1: {
+        playlist_id: 1,
+        track_id: 5
+      },
+      2: {
+        playlist_id: 1,
+        track_id: 2
+      }
     },
     likes: {
       1: {
@@ -51,7 +60,30 @@
         entity_id: 2
       }
     },
-    comments: {},
+    genre_tags: {
+      1: {
+        genre_id: 1,
+        track_id: 2
+      },
+      2: {
+        genre_id: 2,
+        track_id: 1
+      },
+      3: {
+        genre_id: 2,
+        track_id: 2
+      }
+    }
+    comments: {
+      1: {
+        content: "Awesome song!",
+        audio_timestamp: 95000,
+        author_id: 1,
+        track_id: 2,
+        parent_id: null,
+        created_at: :timestamp
+      }
+    },
   },
   ui: {
     progressBar: {
