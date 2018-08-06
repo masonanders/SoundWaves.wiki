@@ -1,4 +1,4 @@
-# Soundcloud MPVs
+# Soundcloud MVPs
 * #### Song CRUD
 * #### Playing songs with progress bar with continuous play
 * #### Comments
