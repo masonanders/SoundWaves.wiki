@@ -2,7 +2,7 @@
 
 ### 0. User Auth 
 **start**: Aug 7th, 2018
-* Full-stack prep checklist
+* Full-stack prep checklist (**finished** 08/07/18 12:30pm)
 * User's model and backend auth
 * Frontend auth
 * Routes to homepage without login
