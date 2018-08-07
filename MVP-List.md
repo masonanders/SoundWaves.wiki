@@ -1,6 +1,6 @@
 # Soundcloud MVPs
 
-### 0. User Auth
+### 0. User Auth (start: Aug 7th, 2018)
 * User's model and backend auth
 * Frontend auth
 * Routes to homepage without login
