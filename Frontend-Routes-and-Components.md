@@ -48,7 +48,7 @@
       * `GenreTagIndexItem`
 
 #### NewSession
-* NewSessionContainer
+* `NewSessionContainer`
   * `/login`
     * `LogInForm`
   * `/signup`
