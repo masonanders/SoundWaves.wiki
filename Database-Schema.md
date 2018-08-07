@@ -21,7 +21,6 @@
 | ------------------ | :-------: | :---------------------------------------- |
 | `id`               | integer   | assigned by rails                         |
 | `user_id`          | string    | not null, indexed, unique                 |
-| `icon_url`         | string    | not null                                  |
 | `bio`              | text      |                                           |
 | `birth_year`       | integer   | not null                                  |
 | `birth_month`      | integer   | not null                                  |
@@ -34,6 +33,7 @@
 * ensure `icon_url` or assign default
 * ensure user is 13 or older
 * ensure `gender` is null or included in options
+* `has_one` `:icon`
 
 ---
 
@@ -44,8 +44,6 @@
 | `title`            | string    | not null, indexed                         |
 | `artist_id`        | integer   | not null, indexed                         |
 | `description`      | text      |                                           |
-| `audio_url`        | string    | not null                                  |
-| `image_url`        | string    | not null                                  |
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
 
@@ -55,6 +53,8 @@
 * character limit on `title`
 * `description` optional
 * ensure `image_url` or default
+* `has_one` `:image`
+* `has_one` `:audio`
 
 ## `genre`
 | column name        | data type | details                                   |
@@ -105,13 +105,13 @@
 | `id`               | integer   | assigned by rails                         |
 | `title`            | string    | not null                                  |
 | `author_id`        | integer   | not null                                  |
-| `image_url`        | string    | not null                                  |
 | `created_at`       | datetime  | not null                                  |
 | `updated_at`       | datetime  | not null                                  |
 
 ##### Details
 * character limit on `title`
 * ensure `image_url` or default
+* `has_one` `:image`
 
 ## `playlist_tracks`
 | column name        | data type | details                                   |
