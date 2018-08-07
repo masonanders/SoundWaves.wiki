@@ -1,6 +1,8 @@
 # Soundcloud MVPs
 
-### 0. User Auth (start: Aug 7th, 2018)
+### 0. User Auth 
+**start**: Aug 7th, 2018
+* Full-stack prep checklist
 * User's model and backend auth
 * Frontend auth
 * Routes to homepage without login
